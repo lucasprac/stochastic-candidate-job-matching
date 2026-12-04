@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "license": "MIT",
   "description": "Stochastic belief-consensus evaluation and candidate-job matching studio for HR teams.",
-  "homepage": "https://lucasprac.github.io/stochastic-candidate-job-matching/",
+  "homepage": "https://stochastic-candidate-job-matching.vercel.app/",
   "repository": {
     "type": "git",
     "url": "https://github.com/lucasprac/stochastic-candidate-job-matching.git"

@@ -469,9 +469,8 @@ export function ConsensusResults({
         </AlertBanner>
       ) : (
         <AlertBanner tone="warning" title="Modo demonstração (exemplo pronto)">
-          Estes resultados usam um exemplo pronto para você explorar o painel. Para avaliar seus
-          próprios currículos e vagas, preencha os campos acima e clique em{' '}
-          <strong>Avaliar Candidatos</strong>.
+          Estes resultados usam crenças sintéticas fixas de um exemplo de demonstração, sem
+          pessoas reais. Esta demonstração não avalia currículos ou vagas próprios.
         </AlertBanner>
       )}
 
