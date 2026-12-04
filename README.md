@@ -1,6 +1,6 @@
 # Talento & Consenso — Stochastic Candidate–Job Matching
 
-[![Live Demo](https://img.shields.io/badge/demo-GitHub%20Pages-2d5bff?style=flat-square)](https://lucasprac.github.io/stochastic-candidate-job-matching/)
+[![Live Demo](https://img.shields.io/badge/demo-Vercel-2d5bff?style=flat-square)](https://stochastic-candidate-job-matching.vercel.app/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-3f7a3a?style=flat-square)](./LICENSE)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178c6?style=flat-square)](https://www.typescriptlang.org/)
 [![React](https://img.shields.io/badge/React-19-149eca?style=flat-square)](https://react.dev/)
@@ -8,7 +8,7 @@
 
 An interactive decision-support studio for multi-evaluator candidate–job matching built on **evidential belief distributions**, **explicit missing-evidence (ignorance) modeling**, and **Monte Carlo stochastic consensus analysis**.
 
-**[Open Live Interactive Demo on GitHub Pages →](https://lucasprac.github.io/stochastic-candidate-job-matching/)**
+**[Open Live Interactive Demo →](https://stochastic-candidate-job-matching.vercel.app/)**
 
 ---
 
@@ -67,10 +67,6 @@ Open `http://localhost:5173`.
 `vercel.json` builds the Vite app into `dist/` and sends the security headers from `security-headers.ts` (CSP, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Opener-Policy`). The app has no server functions and makes no network calls.
 
 There is no SPA fallback rewrite on purpose: the app has no client-side routes, and with `base: './'` a deep path that served `index.html` would load `./assets` from the wrong folder.
-
-### GitHub Pages (static only)
-
-GitHub Pages cannot send headers. The build adds the CSP as a `<meta>` tag (without `frame-ancestors`, which browsers ignore in `<meta>`).
 
 ### Security notes
 
