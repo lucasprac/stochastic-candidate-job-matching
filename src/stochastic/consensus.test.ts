@@ -15,10 +15,8 @@ import {
   type ConsensusInput,
 } from './consensus';
 import {
-  QUICK_PRESETS,
   STOCHASTIC_PRESETS,
   SYNTHETIC_DEMO_DATA,
-  buildQuickQuestionsPayload,
 } from '../data/presets';
 
 function config(
@@ -386,7 +384,7 @@ describe('Domain presets and synthetic demo data', () => {
     );
   });
 
-  it('provides 2 complete PT-BR stochastic evaluation presets and 3 valid Playground presets', () => {
+  it('provides 2 complete PT-BR stochastic evaluation presets', () => {
     expect(STOCHASTIC_PRESETS).toHaveLength(2);
     for (const preset of STOCHASTIC_PRESETS) {
       expect(preset.candidates).toHaveLength(3);
@@ -395,25 +393,5 @@ describe('Domain presets and synthetic demo data', () => {
       expect(preset.gradeUtilities).toEqual([0, 1 / 3, 2 / 3, 1]);
       expect(preset.evaluators).toHaveLength(3);
     }
-
-    expect(QUICK_PRESETS).toHaveLength(3);
-    const typesAcrossPresets = new Set<string>();
-    for (const qPreset of QUICK_PRESETS) {
-      const payload = buildQuickQuestionsPayload(qPreset.questions);
-      const keys = Object.keys(payload);
-      expect(keys.length).toBe(qPreset.questions.length);
-      for (const k of keys) {
-        const q = payload[k];
-        typesAcrossPresets.add(q.type);
-        expect(q.instructions.length).toBeGreaterThan(0);
-        if (q.type === 'choice') {
-          expect(Object.keys(q.criteria).length).toBeGreaterThanOrEqual(2);
-        } else if (q.type === 'score') {
-          expect(q.criteria.length).toBeGreaterThanOrEqual(2);
-          expect(q.criteria.length).toBeLessThanOrEqual(10);
-        }
-      }
-    }
-    expect(typesAcrossPresets).toEqual(new Set(['choice', 'score', 'noul']));
   });
 });

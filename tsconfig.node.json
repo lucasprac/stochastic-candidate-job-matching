@@ -18,12 +18,8 @@
   },
   "include": [
     "vite.config.ts",
-    "snap-server.ts",
-    "demo-budget.ts",
-    "snap-server.test.ts",
     "security-headers.ts",
     "security-headers.test.ts",
-    "api",
     "src/**/*.test.ts",
     "src/**/*.test.tsx"
   ]

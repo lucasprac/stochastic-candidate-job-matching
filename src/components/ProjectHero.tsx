@@ -1,20 +1,7 @@
 import { ArrowDownRight, BookOpen, ExternalLink, Scale, ShieldCheck, Sparkles } from 'lucide-react';
 import { PROJECT_META } from '../lib/projectMeta';
 
-export function ProjectHero({
-  isStaticHost,
-  proxyDeployment,
-  onExploreDemo,
-}: {
-  isStaticHost: boolean;
-  proxyDeployment: 'local' | 'hosted';
-  onExploreDemo: () => void;
-}) {
-  const hostingLabel = isStaticHost
-    ? 'Demo Interativa · Hospedagem Estática'
-    : proxyDeployment === 'hosted'
-      ? 'Demo Online + Proxy API'
-      : 'Ambiente Local + Proxy API';
+export function ProjectHero({ onExploreDemo }: { onExploreDemo: () => void }) {
   return (
     <section
       aria-label="Visão geral do projeto"
@@ -32,7 +19,7 @@ export function ProjectHero({
               Open Source · MIT License
             </span>
             <span className="text-[var(--sq-content-secondary)]">
-              {hostingLabel}
+              Demonstração com exemplos fixos
             </span>
           </div>
 
@@ -56,7 +43,7 @@ export function ProjectHero({
               onClick={onExploreDemo}
               className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[var(--sq-content-primary)] px-4 py-2 text-xs font-semibold text-[var(--sq-surface-primary)] transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-blue)]"
             >
-              <span>Ver exemplo pronto</span>
+              <span>Ver resultados</span>
               <ArrowDownRight className="h-3.5 w-3.5" />
             </button>
 
@@ -118,10 +105,10 @@ export function ProjectHero({
             </span>
             <div className="min-w-0">
               <p className="text-xs font-semibold text-[var(--sq-content-primary)]">
-                100% Client-Side + Proxy Opcional
+                100% no navegador
               </p>
               <p className="mt-0.5 text-[11px] leading-relaxed text-[var(--sq-content-secondary)]">
-                Motor matemático roda localmente no browser; conecte a API SubQ quando quiser.
+                O motor matemático roda no navegador, sobre exemplos fixos. Nenhum dado sai da página.
               </p>
             </div>
           </div>

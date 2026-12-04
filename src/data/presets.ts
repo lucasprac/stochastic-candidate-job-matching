@@ -1,6 +1,4 @@
-import { slugifyKey } from '../lib/format';
 import type { ConsensusInput } from '../stochastic/consensus';
-import type { SubqQuestion, SubqQuestionType } from '../types/subq';
 
 export interface StochasticCandidate {
   id: string;
@@ -33,6 +31,12 @@ export interface StochasticPreset {
   grades: string[];
   gradeUtilities: number[];
   evaluators: StochasticEvaluator[];
+  /**
+   * Fixed synthetic belief tensor [evaluator][candidate][criterion][grade], written by hand
+   * for this public demo (no AI call, no real people). Each cell sums to at most 1; the
+   * residual 1 − Σ is the explicit missing-evidence mass (NOUL).
+   */
+  matrices: number[][][][];
 }
 
 export const DEFAULT_RUBRIC_GRADES = [
@@ -153,6 +157,74 @@ Experiência verificada:
           'Avalie autonomia para transformar requisitos de negócio em entregas confiáveis, clareza na comunicação de riscos e colaboração interdisciplinar.',
       },
     ],
+    matrices: [
+      // Tech Lead de Plataforma
+      [
+        // Marina Vasconcelos
+        [
+          [0, 0.05, 0.35, 0.55],
+          [0, 0.05, 0.4, 0.45],
+          [0, 0.1, 0.45, 0.35],
+          [0, 0.05, 0.3, 0.6],
+        ],
+        // Rafael Monteiro
+        [
+          [0.15, 0.4, 0.15, 0],
+          [0.05, 0.3, 0.45, 0.05],
+          [0.15, 0.15, 0.05, 0],
+          [0.05, 0.3, 0.15, 0],
+        ],
+        // Lucas Ferreira
+        [
+          [0.65, 0.2, 0, 0],
+          [0.6, 0.25, 0.05, 0],
+          [0.75, 0.1, 0, 0],
+          [0.15, 0.15, 0.05, 0],
+        ],
+      ],
+      // Arquitetura & Confiabilidade (SRE)
+      [
+        [
+          [0, 0.05, 0.45, 0.4],
+          [0, 0.05, 0.35, 0.5],
+          [0, 0.05, 0.4, 0.5],
+          [0, 0.1, 0.45, 0.25],
+        ],
+        [
+          [0.25, 0.35, 0.1, 0],
+          [0.1, 0.35, 0.35, 0],
+          [0.2, 0.1, 0.05, 0],
+          [0.05, 0.25, 0.15, 0],
+        ],
+        [
+          [0.7, 0.15, 0, 0],
+          [0.7, 0.2, 0, 0],
+          [0.8, 0.1, 0, 0],
+          [0.15, 0.1, 0.05, 0],
+        ],
+      ],
+      // Product & Negócio
+      [
+        [
+          [0, 0.1, 0.45, 0.3],
+          [0, 0.1, 0.45, 0.25],
+          [0, 0.1, 0.4, 0.3],
+          [0, 0.05, 0.35, 0.5],
+        ],
+        [
+          [0.1, 0.35, 0.25, 0],
+          [0.05, 0.25, 0.45, 0.05],
+          [0.1, 0.2, 0.1, 0],
+          [0, 0.25, 0.35, 0.05],
+        ],
+        [
+          [0.5, 0.3, 0.05, 0],
+          [0.5, 0.3, 0.05, 0],
+          [0.6, 0.15, 0, 0],
+          [0.1, 0.2, 0.1, 0],
+        ],
+      ],
+    ],
   },
   {
     id: 'data-science-ml',
@@ -260,6 +332,74 @@ Experiência verificada:
           'Priorize pragmatismo na tradução de modelos em decisões acionáveis, comunicação clara com stakeholders e foco em impacto mensurável.',
       },
     ],
+    matrices: [
+      // Staff ML Engineer
+      [
+        // Camila Albuquerque
+        [
+          [0, 0.05, 0.4, 0.5],
+          [0, 0.05, 0.35, 0.55],
+          [0, 0.1, 0.45, 0.3],
+          [0, 0.1, 0.45, 0.3],
+        ],
+        // Thiago Nogueira
+        [
+          [0, 0.1, 0.5, 0.3],
+          [0.3, 0.15, 0.05, 0],
+          [0.05, 0.25, 0.2, 0],
+          [0.05, 0.1, 0.05, 0],
+        ],
+        // Beatriz Costa
+        [
+          [0.7, 0.15, 0, 0],
+          [0.45, 0.3, 0.05, 0],
+          [0.65, 0.15, 0, 0],
+          [0.1, 0.3, 0.25, 0],
+        ],
+      ],
+      // Pesquisa Aplicada & Estatística
+      [
+        [
+          [0, 0.05, 0.35, 0.5],
+          [0, 0.1, 0.45, 0.3],
+          [0, 0.05, 0.4, 0.5],
+          [0, 0.1, 0.45, 0.25],
+        ],
+        [
+          [0, 0.05, 0.4, 0.45],
+          [0.2, 0.15, 0.05, 0],
+          [0, 0.2, 0.4, 0.05],
+          [0.05, 0.1, 0.1, 0],
+        ],
+        [
+          [0.75, 0.15, 0, 0],
+          [0.5, 0.25, 0, 0],
+          [0.75, 0.15, 0, 0],
+          [0.15, 0.3, 0.15, 0],
+        ],
+      ],
+      // Product & Negócio
+      [
+        [
+          [0, 0.1, 0.45, 0.3],
+          [0, 0.1, 0.45, 0.25],
+          [0, 0.05, 0.4, 0.45],
+          [0, 0.05, 0.3, 0.6],
+        ],
+        [
+          [0, 0.15, 0.45, 0.2],
+          [0.25, 0.15, 0.05, 0],
+          [0.05, 0.25, 0.15, 0],
+          [0.1, 0.15, 0.05, 0],
+        ],
+        [
+          [0.6, 0.2, 0.05, 0],
+          [0.4, 0.3, 0.05, 0],
+          [0.6, 0.2, 0, 0],
+          [0.05, 0.3, 0.35, 0.05],
+        ],
+      ],
+    ],
   },
 ];
 
@@ -284,7 +424,7 @@ export const SYNTHETIC_DEMO_DATA: SyntheticDemoData = {
   isSyntheticLocal: true,
   title: 'Exemplo Pronto (Demonstração)',
   notice:
-    'Este é um exemplo pronto de demonstração com 3 avaliadores, 2 candidatos e 2 critérios para você explorar o painel sem precisar de chave de acesso.',
+    'Este é um exemplo pronto de demonstração com 3 avaliadores, 2 candidatos e 2 critérios para você explorar o painel.',
   vagaTexto:
     'Vaga de demonstração: 2 candidatos comparados por uma banca de 3 avaliadores em 2 critérios principais (Domínio Técnico e Comunicação & Liderança), com algumas lacunas de informação no currículo para ilustrar como o painel sinaliza pontos a investigar na entrevista.',
   candidates: [
@@ -383,257 +523,22 @@ export const SYNTHETIC_DEMO_DATA: SyntheticDemoData = {
   },
 };
 
-export interface QuickChoiceOption {
-  key: string;
-  description: string;
-}
-
-export interface QuickQuestionDraft {
-  id: string;
-  key: string;
-  type: SubqQuestionType;
-  instructions: string;
-  choiceOptions: QuickChoiceOption[];
-  scoreCriteria: string[];
-  noulTrue: string;
-  noulFalse: string;
-}
-
-export interface QuickPreset {
-  id: string;
-  label: string;
-  description: string;
-  state: string;
-  questions: QuickQuestionDraft[];
-}
-
-export const QUICK_PRESETS: QuickPreset[] = [
+/**
+ * Every example the public demo offers. The demo shows only these fixed examples:
+ * visitors cannot enter their own jobs, candidates, criteria or evaluators.
+ */
+export const DEMO_EXAMPLES: StochasticPreset[] = [
+  ...STOCHASTIC_PRESETS,
   {
-    id: 'triar-candidato',
-    label: 'Triar candidato',
-    description: 'Decisão de triagem inicial, nota geral de aderência e verificação de evidências no currículo.',
-    state: `Vaga: Pessoa Desenvolvedora Full-Stack Pleno (TypeScript, React, Node.js, PostgreSQL).
-Requisitos obrigatórios: 3+ anos com TypeScript/React em produção, modelagem SQL e testes automatizados.
-
-Currículo resumido:
-- Joana Prado, 4 anos de experiência com React e TypeScript no desenvolvimento de painéis B2B.
-- Nos últimos 2 anos atuou também no backend com Node.js, REST APIs e PostgreSQL (migrations, índices e Vitest).
-- Mencionou participação em revisões de código, mas não detalhou experiência com mensageria ou Kubernetes.`,
-    questions: [
-      {
-        id: 'qp-triar-1',
-        key: 'Decisão de triagem',
-        type: 'choice',
-        instructions: 'Qual deve ser o encaminhamento desta candidatura na triagem inicial?',
-        choiceOptions: [
-          {
-            key: 'Avançar para entrevista',
-            description: 'Cumpre os requisitos obrigatórios e apresenta evidências compatíveis.',
-          },
-          {
-            key: 'Avaliar lacunas',
-            description: 'Perfil promissor, mas exige investigação complementar sobre profundidade técnica.',
-          },
-          {
-            key: 'Declinar',
-            description: 'Não atende aos requisitos essenciais da vaga.',
-          },
-        ],
-        scoreCriteria: ['Insuficiente', 'Parcial', 'Atende', 'Excepcional'],
-        noulTrue: '',
-        noulFalse: '',
-      },
-      {
-        id: 'qp-triar-2',
-        key: 'Nível de aderência',
-        type: 'score',
-        instructions: 'Avalie o grau de aderência técnica geral da candidatura aos requisitos da vaga.',
-        choiceOptions: [
-          { key: 'Sim', description: '' },
-          { key: 'Não', description: '' },
-        ],
-        scoreCriteria: ['Insuficiente', 'Parcial', 'Atende', 'Excepcional'],
-        noulTrue: '',
-        noulFalse: '',
-      },
-      {
-        id: 'qp-triar-3',
-        key: 'Evidência suficiente',
-        type: 'noul',
-        instructions:
-          'O currículo traz evidências concretas suficientes para avaliar a experiência prática sem precisar fazer suposições?',
-        choiceOptions: [
-          { key: 'Sim', description: '' },
-          { key: 'Não', description: '' },
-        ],
-        scoreCriteria: ['Insuficiente', 'Parcial', 'Atende', 'Excepcional'],
-        noulTrue: 'Há descrição explícita de projetos, tecnologias e responsabilidades verificáveis.',
-        noulFalse: 'Faltam evidências objetivas ou o histórico está genérico demais.',
-      },
-    ],
-  },
-  {
-    id: 'aderencia-tecnica',
-    label: 'Avaliar aderência técnica',
-    description: 'Enquadramento de senioridade e nota de profundidade técnica com base na entrevista.',
-    state: `Especificação técnica da vaga:
-- Arquitetura de APIs de baixa latência (Go ou Node.js)
-- Otimização de consultas em PostgreSQL e cache em Redis
-- Observabilidade (OpenTelemetry, métricas, SLOs)
-
-Notas da entrevista técnica:
-O candidato desenhou corretamente um fluxo com fila assíncrona e chave de idempotência para evitar cobranças duplicadas. Explicou planos de execução EXPLAIN ANALYZE no Postgres, porém afirmou nunca ter configurado tracing distribuído nem definido SLOs formalmente.`,
-    questions: [
-      {
-        id: 'qp-tec-1',
-        key: 'Enquadramento de senioridade',
-        type: 'choice',
-        instructions: 'Qual nível de senioridade melhor descreve o desempenho demonstrado na entrevista?',
-        choiceOptions: [
-          {
-            key: 'Júnior',
-            description: 'Domínio básico, necessita supervisão frequente em arquitetura.',
-          },
-          {
-            key: 'Pleno',
-            description: 'Boa autonomia em APIs e SQL, mas ainda com lacunas em observabilidade/operação.',
-          },
-          {
-            key: 'Sênior',
-            description: 'Domínio completo de arquitetura distribuída, dados e confiabilidade em produção.',
-          },
-        ],
-        scoreCriteria: ['Insuficiente', 'Parcial', 'Atende', 'Excepcional'],
-        noulTrue: '',
-        noulFalse: '',
-      },
-      {
-        id: 'qp-tec-2',
-        key: 'Profundidade em arquitetura',
-        type: 'score',
-        instructions: 'Pontue a profundidade demonstrada em arquitetura distribuída e bancos de dados.',
-        choiceOptions: [
-          { key: 'Baixo', description: '' },
-          { key: 'Alto', description: '' },
-        ],
-        scoreCriteria: ['Básico', 'Intermediário', 'Sólido', 'Avançado'],
-        noulTrue: '',
-        noulFalse: '',
-      },
-    ],
-  },
-  {
-    id: 'checagem-prerequisitos',
-    label: 'Checagem de pré-requisitos',
-    description: 'Verificação objetiva de requisitos obrigatórios (Sim ou Não) e recomendação de próxima etapa.',
-    state: `Política mínima de contratação para Engenheiro(a) de Dados:
-1. Experiência comprovada com SQL analítico e modelagem dimensional (obrigatório).
-2. Disponibilidade para atuação híbrida em São Paulo (obrigatório).
-3. Experiência com Apache Airflow ou dbt (desejável).
-
-Resumo do candidato:
-Mora em Campinas com disponibilidade confirmada para modelo híbrido em São Paulo 2x/semana. Possui 5 anos de experiência escrevendo SQL analítico complexo em BigQuery e modelos em dbt; nunca utilizou Airflow diretamente.`,
-    questions: [
-      {
-        id: 'qp-pre-1',
-        key: 'Atende obrigatórios',
-        type: 'noul',
-        instructions:
-          'O candidato atende integralmente a todos os pré-requisitos obrigatórios da política da vaga?',
-        choiceOptions: [
-          { key: 'Sim', description: '' },
-          { key: 'Não', description: '' },
-        ],
-        scoreCriteria: ['Não atende', 'Parcial', 'Atende'],
-        noulTrue: 'Cumpre experiência obrigatória em SQL/modelagem e disponibilidade híbrida.',
-        noulFalse: 'Descumpre ou não comprova ao menos um requisito obrigatório.',
-      },
-      {
-        id: 'qp-pre-2',
-        key: 'Próxima etapa',
-        type: 'choice',
-        instructions: 'Qual ação recomendar ao time de recrutamento?',
-        choiceOptions: [
-          {
-            key: 'Agendar estudo de caso',
-            description: 'Avançar diretamente para o estudo de caso técnico.',
-          },
-          {
-            key: 'Alinhamento de ferramentas',
-            description: 'Fazer breve alinhamento sobre orquestração antes do case.',
-          },
-          {
-            key: 'Encerrar processo',
-            description: 'Encerrar candidatura por incompatibilidade com pré-requisitos.',
-          },
-        ],
-        scoreCriteria: ['Não', 'Talvez', 'Sim'],
-        noulTrue: '',
-        noulFalse: '',
-      },
-    ],
+    id: 'exemplo-pronto',
+    title: 'Exemplo pronto',
+    subtitle: SYNTHETIC_DEMO_DATA.notice,
+    vagaTexto: SYNTHETIC_DEMO_DATA.vagaTexto,
+    candidates: SYNTHETIC_DEMO_DATA.candidates,
+    criteria: SYNTHETIC_DEMO_DATA.criteria,
+    grades: SYNTHETIC_DEMO_DATA.grades,
+    gradeUtilities: SYNTHETIC_DEMO_DATA.gradeUtilities,
+    evaluators: SYNTHETIC_DEMO_DATA.evaluators,
+    matrices: SYNTHETIC_DEMO_DATA.input.matrices,
   },
 ];
-
-/**
- * Converts UI Playground question drafts into a sanitized Record<string, SubqQuestion>
- * compatible with POST /api/decide validation rules.
- */
-export function buildQuickQuestionsPayload(
-  drafts: readonly QuickQuestionDraft[],
-): Record<string, SubqQuestion> {
-  const payload: Record<string, SubqQuestion> = {};
-  const usedQuestionKeys = new Set<string>();
-
-  drafts.forEach((draft, idx) => {
-    const key = slugifyKey(
-      draft.key.trim() || draft.instructions.trim() || `pergunta_${idx + 1}`,
-      usedQuestionKeys,
-    );
-    const instructions = draft.instructions.trim();
-
-    if (draft.type === 'choice') {
-      const criteria: Record<string, string | null> = {};
-      const usedOptionKeys = new Set<string>();
-      draft.choiceOptions.forEach((opt, optIdx) => {
-        const optKey = slugifyKey(
-          opt.key.trim() || opt.description.trim() || `opcao_${optIdx + 1}`,
-          usedOptionKeys,
-        );
-        const desc = typeof opt.description === 'string' ? opt.description.trim() : '';
-        criteria[optKey] = desc ? desc : null;
-      });
-      payload[key] = {
-        type: 'choice',
-        instructions,
-        criteria,
-      };
-      return;
-    }
-
-    if (draft.type === 'score') {
-      payload[key] = {
-        type: 'score',
-        instructions,
-        criteria: draft.scoreCriteria.map((c) => c.trim()).filter((c) => c.length > 0),
-      };
-      return;
-    }
-
-    const trueDesc = draft.noulTrue.trim();
-    const falseDesc = draft.noulFalse.trim();
-    const noulQuestion: SubqQuestion = {
-      type: 'noul',
-      instructions,
-    };
-    if (trueDesc || falseDesc) {
-      noulQuestion.criteria = {
-        ...(trueDesc ? { true: trueDesc } : {}),
-        ...(falseDesc ? { false: falseDesc } : {}),
-      };
-    }
-    payload[key] = noulQuestion;
-  });
-
-  return payload;
-}

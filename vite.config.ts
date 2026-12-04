@@ -1,21 +1,7 @@
-import { defineConfig, loadEnv, type Plugin } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
-import { createSnapMiddleware } from './snap-server';
 import { CONTENT_SECURITY_POLICY_META, SECURITY_HEADERS } from './security-headers';
-
-function subqSnapProxyPlugin(env: Record<string, string | undefined>): Plugin {
-  const middleware = createSnapMiddleware(env);
-  return {
-    name: 'subq-snap-proxy',
-    configureServer(server) {
-      server.middlewares.use(middleware);
-    },
-    configurePreviewServer(server) {
-      server.middlewares.use(middleware);
-    },
-  };
-}
 
 // Build only: the dev server needs inline scripts and a websocket for HMR, which this
 // policy blocks. Static hosts that cannot send headers (GitHub Pages) get the meta tag.
@@ -38,24 +24,16 @@ function cspMetaPlugin(): Plugin {
   };
 }
 
-export default defineConfig(({ mode }) => {
-  const loadedEnv = loadEnv(mode, process.cwd(), '');
-  const serverEnv: Record<string, string | undefined> = {
-    ...process.env,
-    ...loadedEnv,
-  };
-
-  return {
-    base: './',
-    plugins: [react(), tailwindcss(), cspMetaPlugin(), subqSnapProxyPlugin(serverEnv)],
-    server: {
-      host: 'localhost',
-      port: 5173,
-    },
-    preview: {
-      host: 'localhost',
-      port: 4173,
-      headers: SECURITY_HEADERS,
-    },
-  };
+export default defineConfig({
+  base: './',
+  plugins: [react(), tailwindcss(), cspMetaPlugin()],
+  server: {
+    host: 'localhost',
+    port: 5173,
+  },
+  preview: {
+    host: 'localhost',
+    port: 4173,
+    headers: SECURITY_HEADERS,
+  },
 });
